@@ -1,24 +1,9 @@
 <script lang="ts">
   import { onMount } from "svelte";
-  import { page } from "$app/state";
-  import { Moon, Sun } from "@lucide/svelte";
 
   const THEME_STORAGE_KEY = "theme";
 
-  const links: { name: string; href: string }[] = [
-    { name: "experience", href: "/experience" },
-    { name: "writing", href: "/writing" },
-    { name: "projects", href: "/projects" },
-  ];
-
   let theme: "light" | "dark" = $state("light");
-
-  const title = $derived.by(() => {
-    const path = page.url.pathname;
-    if (path === "/") return null;
-    const segment = path.split("/")[1];
-    return segment.charAt(0).toUpperCase() + segment.slice(1);
-  });
 
   onMount(() => {
     const activeTheme = document.documentElement.dataset.theme;
@@ -32,60 +17,32 @@
   }
 </script>
 
-<header class="layout-md border-warm-100 border-b">
+<header class="layout-md">
   <div class="header-content">
-    <nav class="header-nav">
-      <a href="/" class="name font-serif">
-        Michael Simon
-        {#if title}
-          <span class="text-warm-400 font-sans font-normal"> / {title}</span>
-        {/if}
-      </a>
-      <div class="nav-actions">
-        <ul class="nav-links">
-          {#each links as link}
-            <li>
-              <a
-                href={link.href}
-                class="nav-link"
-                class:active={page.url.pathname.startsWith(link.href)}
-              >
-                {link.name}
-              </a>
-            </li>
-          {/each}
-        </ul>
-        <button
-          type="button"
-          class="theme-toggle"
-          onclick={toggleTheme}
-          aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-          aria-pressed={theme === "dark"}
-        >
-          {#if theme === "dark"}
-            <Sun size={14} strokeWidth={1.8} />
-            <span>light</span>
-          {:else}
-            <Moon size={14} strokeWidth={1.8} />
-            <span>dark</span>
-          {/if}
-        </button>
-      </div>
-    </nav>
+    <a href="/" class="name">Michael Simon</a>
+    <button
+      type="button"
+      class="theme-toggle"
+      onclick={toggleTheme}
+      aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+      aria-pressed={theme === "dark"}
+    >
+      {theme === "dark" ? "light" : "dark"}
+    </button>
   </div>
 </header>
 
 <style>
-  .header-content {
-    padding-bottom: 1rem;
+  header {
+    border-bottom: 1px solid var(--color-theme-border);
   }
 
-  .header-nav {
+  .header-content {
     display: flex;
-    flex-wrap: wrap;
     justify-content: space-between;
     align-items: baseline;
     gap: 1rem;
+    padding-bottom: 1rem;
   }
 
   .name {
@@ -102,60 +59,18 @@
     text-underline-offset: 3px;
   }
 
-  .nav-links {
-    display: flex;
-    gap: 1.25rem;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  .nav-link {
-    color: var(--color-theme-muted);
-    text-decoration: none;
-    transition:
-      color 0.2s,
-      text-decoration-color 0.2s;
-  }
-
-  .nav-link:hover,
-  .active {
-    color: var(--color-theme-heading);
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-decoration-color: var(--color-theme-accent);
-    text-underline-offset: 3px;
-  }
-
-  .nav-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 1.25rem;
-  }
-
   .theme-toggle {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
     padding: 0;
     border: 0;
     background: none;
     color: var(--color-theme-muted);
     font: inherit;
+    font-size: 1rem;
     cursor: pointer;
     transition: color 0.2s;
   }
 
   .theme-toggle:hover {
     color: var(--color-theme-heading);
-  }
-
-  @media (max-width: 420px) {
-    .header-nav {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 0.5rem;
-    }
   }
 </style>

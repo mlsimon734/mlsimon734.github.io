@@ -13,8 +13,7 @@
   const siteName = "Michael Simon";
   const siteUrl = "https://mlsimon.com";
   const defaultTitle = "Michael Simon";
-  const defaultDescription =
-    "Michael Simon is a UCLA CS PhD student and engineer working at the intersection of HCI and AI.";
+  const defaultDescription = "Michael Simon is a CS PhD student at UCLA working on HCI and AI.";
 
   let {
     title = defaultTitle,

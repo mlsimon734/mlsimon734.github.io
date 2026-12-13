@@ -14,20 +14,21 @@ interface SitemapPage {
 }
 
 const PAGES: SitemapPage[] = [
-  { path: "/", priority: "1.0", sources: ["src/routes/+page.svelte", "src/lib"] },
-  { path: "/experience", priority: "0.8", sources: ["src/routes/experience"] },
-  { path: "/projects", priority: "0.8", sources: ["src/routes/projects/+page.svelte"] },
   {
-    path: "/projects/last-light",
-    priority: "0.6",
-    sources: ["src/routes/projects/last-light", "src/lib/particles/vgpu"],
+    path: "/",
+    priority: "1.0",
+    sources: ["src/routes/+page.svelte", "src/routes/+page.ts", "src/lib", "src/posts"],
   },
   {
-    path: "/projects/floravenge",
+    path: "/projects/santa-monica-bay",
     priority: "0.6",
-    sources: ["src/routes/projects/floravenge", "src/lib/particles/forest"],
+    sources: ["src/routes/projects/santa-monica-bay", "src/lib/particles/vgpu"],
   },
-  { path: "/writing", priority: "0.6", sources: ["src/routes/writing"] },
+  {
+    path: "/projects/overgrown",
+    priority: "0.6",
+    sources: ["src/routes/projects/overgrown", "src/lib/particles/forest"],
+  },
 ];
 
 function lastCommitDate(sources: string[]): string {

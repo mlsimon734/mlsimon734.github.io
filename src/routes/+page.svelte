@@ -1,6 +1,4 @@
 <script lang="ts">
-  import { fly } from "svelte/transition";
-  import { ArrowUpRight } from "@lucide/svelte";
   import { SiMeta } from "@icons-pack/svelte-simple-icons";
   import AsciiHorizon from "#lib/components/AsciiHorizon.svelte";
   import SocialLinks from "#lib/components/SocialLinks.svelte";
@@ -8,7 +6,8 @@
   import ConfluentLogo from "#lib/components/logos/ConfluentLogo.svelte";
   import ExcavaiteLogo from "#lib/components/logos/ExcavaiteLogo.svelte";
   import Seo from "#lib/components/Seo.svelte";
-  import { inview } from "#lib/actions/inview.js";
+
+  let { data } = $props();
 
   const orgColor = {
     ucla: { light: "#2774AE", dark: "#5fa3d9" },
@@ -19,76 +18,88 @@
     cdl: { light: "#111827", dark: "#e5e7eb" },
   };
 
-  type Work = {
-    name: string;
-    href: string;
+  type Figure = { src: string; alt: string; width: number; height: number };
+
+  type Research = {
+    title: string;
     desc: string;
-    aside?: string;
-    kind: "project" | "paper";
+    note: string;
+    href?: string;
+    image?: Figure;
   };
 
-  const selectedWork: Work[] = [
+  const research: Research[] = [
     {
-      kind: "project",
-      name: "Excavaite / Sentry",
-      href: "https://github.com/excavaite",
-      desc: "AI-native semantic IP loss prevention — screens emails and attachments for potential inventions and cross-references against patent portfolios.",
-      aside: "CTO & Co-founder",
+      title: "Syrup",
+      desc: "An intermediate representation for bidirectional human-AI scientific reasoning.",
+      note: "with Y. Xiao, N. Agarwal and E. Jun. Under review, 2026.",
     },
     {
-      kind: "paper",
-      name: "Paper Knowledge Graphs",
-      href: "https://github.com/mlsimon734",
-      desc: "Novel representations of academic papers as logical dependency graphs between assumptions, methodology decisions, and conclusions.",
-      aside: "In prep · 2026",
+      title: "SimGen",
+      desc: "Simulator-conditioned driving scene generation.",
+      note: "NeurIPS 2024.",
     },
     {
-      kind: "paper",
-      name: "AV Diffusion Models",
-      href: "https://github.com/mlsimon734",
-      desc: "ControlNet-style diffusion trained on driving images for domain transfer to augment the nuScenes dataset.",
-      aside: "UCLA VAIL Lab · 2024",
+      title: "Adaptive Thinking",
+      desc: "A chat that sets Claude's thinking budget from how hard the question looks, scored as you type.",
+      note: "CS239, spring 2025.",
+      href: "https://github.com/mlsimon734/cs239-hci-adaptive-thinking",
     },
     {
-      kind: "project",
-      name: "CLIP Explainability",
+      title: "CLIP explainability",
+      desc: "How CLIP's representations shift as its pre-training data scales.",
+      note: "2023.",
       href: "https://ucladeepvision.github.io/CS188-Projects-2023Winter/2023/03/29/team33-CLIP-CoCa.html",
-      desc: "Attention heatmap analysis and classification benchmarks exploring how CLIP represents visual concepts.",
-      aside: "Deep Learning",
-    },
-    {
-      kind: "project",
-      name: "Agrofocal CV Pipeline",
-      href: "https://github.com/mlsimon734",
-      desc: "PyTorch computer vision models for grape bunch and leaf mineral deficiency detection across 10+ varieties.",
-      aside: "80%+ throughput improvement",
     },
   ];
+
+  type Art = { title: string; line: string; href: string; image: string };
+
+  const art: Art[] = [
+    {
+      title: "Overgrown",
+      line: "An alley at night, strung with lights, as a million drifting grains.",
+      href: "/projects/overgrown",
+      image: "/work/overgrown.jpg",
+    },
+    {
+      title: "Santa Monica Bay",
+      line: "The bay at the current minute, as a million particles.",
+      href: "/projects/santa-monica-bay",
+      image: "/work/santa-monica-bay.jpg",
+    },
+  ];
+
+  const monthYear = (date: string): string =>
+    new Date(`${date}T00:00:00Z`).toLocaleDateString("en-US", {
+      year: "numeric",
+      month: "short",
+      timeZone: "UTC",
+    });
 </script>
 
 <Seo type="profile" />
 
-<div class="layout-md text-lg">
+{#snippet excavaiteLogo()}<ExcavaiteLogo />{/snippet}
+{#snippet confluentLogo()}<ConfluentLogo />{/snippet}
+
+<div class="layout-md">
   <h1 class="sr-only">Michael Simon</h1>
 
-  <header class="home-header" in:fly={{ y: 8, duration: 400, delay: 100 }}>
-    <div class="home-header-text">
-      <p class="home-tagline">
-        Aspiring polymath<span class="muted">,</span> <br />
-        researcher<span class="muted">,</span> engineer<span class="muted">,</span> <br />
-        <span class="muted">and</span> builder<span class="muted">.</span>
-      </p>
-
-      <div class="home-bio mt-6 space-y-5">
-        <p>
-          I'm an (accidental) CS PhD student at
-          <OrgChip
-            name="UCLA"
-            href="https://www.cs.ucla.edu"
-            color={orgColor.ucla.light}
-            darkColor={orgColor.ucla.dark}
-            logoSrc="/logos/ucla.png"
-          />
+  <section class="intro">
+    <div class="margin-row">
+      <div class="lead">
+        <p class="opening">
+          I'm Michael, an (accidental) CS PhD student at
+          <span class="chip-phrase">
+            <OrgChip
+              name="UCLA"
+              href="https://www.cs.ucla.edu"
+              color={orgColor.ucla.light}
+              darkColor={orgColor.ucla.dark}
+              logoSrc="/logos/ucla.png"
+            />,
+          </span>
           advised by
           <a href="https://emjun.github.io" class="link">Eunice Jun</a> at the
           <span class="chip-phrase">
@@ -101,50 +112,61 @@
               ariaLabel="Computation & Discovery Lab"
             />.
           </span>
-          I work at the intersection of HCI and AI, developing models and software that empowers people
-          to <em>think</em>, <em>learn</em>, and <em>create</em>.
         </p>
-
+        <p>
+          I work on HCI and AI, building models and software that help people think, learn, and
+          create. Right now that mostly means Syrup, an intermediate representation for scientific
+          reasoning that people and models can both work on.
+        </p>
         <p>
           I recently CTO'd at
-          <OrgChip
-            name="Excavaite"
-            href="https://excavaite.com"
-            color={orgColor.excavaite.light}
-            darkColor={orgColor.excavaite.dark}
-            logo={excavaiteLogo}
-          />, an agentic Intellectual Property mining and protection platform.
-        </p>
-
-        <p>
-          Previously, I worked at
-          <OrgChip
-            name="Meta"
-            href="https://about.meta.com"
-            color={orgColor.meta.light}
-            darkColor={orgColor.meta.dark}
-            icon={SiMeta}
-          />
-          on CodeGen, and at
-          <OrgChip
-            name="Confluent"
-            href="https://www.confluent.io"
-            color={orgColor.confluent.light}
-            darkColor={orgColor.confluent.dark}
-            logo={confluentLogo}
-          />
-          on core Kafka Metadata. Earlier, I trained CV models for grape and leaf-mineral analysis at
           <span class="chip-phrase">
             <OrgChip
-              name="Agrofocal"
-              href="https://www.agrofocal.com"
-              color={orgColor.agrofocal.light}
-              darkColor={orgColor.agrofocal.dark}
-              logoSrc="/logos/agrofocal.ico"
+              name="Excavaite"
+              href="https://excavaite.com"
+              color={orgColor.excavaite.light}
+              darkColor={orgColor.excavaite.dark}
+              logo={excavaiteLogo}
             />,
           </span>
-          and explored diffusion for autonomous-vehicle perception and synthetic data augmentation in
-          the
+          an agentic intellectual property mining and protection platform.
+        </p>
+      </div>
+      <div class="portrait">
+        <img src="/headshot.jpg" alt="" width="600" height="600" loading="eager" />
+      </div>
+    </div>
+
+    <div class="margin-row">
+      <p>
+        Previously, I worked at
+        <OrgChip
+          name="Meta"
+          href="https://about.meta.com"
+          color={orgColor.meta.light}
+          darkColor={orgColor.meta.dark}
+          icon={SiMeta}
+        />
+        on CodeGen and at
+        <OrgChip
+          name="Confluent"
+          href="https://www.confluent.io"
+          color={orgColor.confluent.light}
+          darkColor={orgColor.confluent.dark}
+          logo={confluentLogo}
+        />
+        on core Kafka metadata. Earlier, I trained CV models for grape and leaf-mineral analysis at
+        <span class="chip-phrase">
+          <OrgChip
+            name="Agrofocal"
+            href="https://www.agrofocal.com"
+            color={orgColor.agrofocal.light}
+            darkColor={orgColor.agrofocal.dark}
+            logoSrc="/logos/agrofocal.ico"
+          />,
+        </span>
+        and explored diffusion for autonomous-vehicle perception in the
+        <span class="chip-phrase">
           <OrgChip
             name="UCLA VAIL Lab"
             href="https://bzhou.ucla.edu"
@@ -152,119 +174,201 @@
             darkColor={orgColor.ucla.dark}
             logoSrc="/logos/ucla.png"
           />.
-        </p>
-      </div>
-
-      {#snippet excavaiteLogo()}<ExcavaiteLogo />{/snippet}
-      {#snippet confluentLogo()}<ConfluentLogo />{/snippet}
-
-      <SocialLinks class="mt-6" />
+        </span>
+      </p>
     </div>
-    <img
-      src="/headshot.jpg"
-      alt=""
-      width="240"
-      height="300"
-      loading="eager"
-      class="home-headshot"
-      onerror={(e) => ((e.currentTarget as HTMLImageElement).style.display = "none")}
-    />
-  </header>
 
-  <!--
-  <section class="reveal mt-16 sm:mt-20" use:inview>
-    <h2 class="heading2">Selected work</h2>
-    <ul class="space-y-2">
-      {#each selectedWork as item}
+    <div class="margin-row">
+      <SocialLinks />
+    </div>
+  </section>
+
+  <div class="horizon">
+    <AsciiHorizon />
+  </div>
+
+  <section id="research" class="section">
+    <div class="margin-row section-head">
+      <h2 class="heading2">Research</h2>
+      <p class="margin-note">Floodgates soon to open.</p>
+    </div>
+    <ul>
+      {#each research as item (item.title)}
+        <li class="margin-row entry">
+          <div>
+            {#if item.image}
+              <img
+                src={item.image.src}
+                alt={item.image.alt}
+                width={item.image.width}
+                height={item.image.height}
+                loading="lazy"
+                class="entry-figure"
+              />
+            {/if}
+            {#if item.href}
+              <a href={item.href} class="link entry-title" target="_blank" rel="noopener noreferrer"
+                >{item.title}</a
+              >
+            {:else}
+              <span class="entry-title">{item.title}</span>
+            {/if}
+            <span class="entry-desc">{item.desc}</span>
+          </div>
+          <p class="margin-note">{item.note}</p>
+        </li>
+      {/each}
+    </ul>
+  </section>
+
+  <section id="art" class="section">
+    <div class="margin-row section-head">
+      <h2 class="heading2">Art</h2>
+      <p class="margin-note">
+        The horizon above is the third piece. It follows Los Angeles time and live weather.
+      </p>
+    </div>
+    <ul class="art">
+      {#each art as piece (piece.href)}
         <li>
-          <a href={item.href} target="_blank" rel="noopener noreferrer" class="work-link">
-            <span class="work-name">
-              <span class="work-title">{item.name}</span>
-              <ArrowUpRight size={18} class="work-arrow" />
-            </span>
-            <span class="work-desc">
-              {item.desc}
-              {#if item.aside}
-                <span class="aside" class:paper={item.kind === "paper"}>— {item.aside}</span>
-              {/if}
-            </span>
+          <a href={piece.href} class="art-piece">
+            <img src={piece.image} alt="" width="1200" height="800" loading="lazy" />
+            <span class="link entry-title">{piece.title}</span>
+            <span class="art-line">{piece.line}</span>
           </a>
         </li>
       {/each}
     </ul>
   </section>
-  -->
 
-  <section class="horizon-section reveal" use:inview>
-    <div in:fly={{ y: 8, duration: 400, delay: 100 }}>
-      <AsciiHorizon />
+  <section id="writing" class="section">
+    <div class="margin-row section-head">
+      <h2 class="heading2">Writing</h2>
+      <p class="margin-note">More coming as I write them.</p>
     </div>
+    <ul>
+      {#each data.posts as post (post.slug)}
+        <li class="margin-row entry">
+          <div>
+            <a href="/writing/{post.slug}" class="link entry-title">{post.title}</a>
+            <span class="entry-desc">{post.description}</span>
+          </div>
+          <p class="margin-note">
+            <time datetime={post.date}>{monthYear(post.date)}</time>{#if post.draft}, draft{/if}
+          </p>
+        </li>
+      {/each}
+    </ul>
   </section>
 </div>
 
 <style>
-  .home-header {
+  .intro {
     display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 2rem;
-    align-items: start;
+    gap: 1.25rem;
   }
 
-  .home-tagline {
+  .opening {
     color: var(--color-theme-heading);
-    font-family: var(--font-serif);
-    font-size: 2rem;
-    font-weight: 400;
-    line-height: 1.2;
+    font-size: 1.875rem;
+    line-height: 1.25;
     letter-spacing: -0.015em;
-    margin: 0;
-  }
-
-  .home-tagline .muted {
-    color: var(--color-theme-subtle);
-  }
-
-  .home-bio {
-    color: var(--color-theme-text);
-  }
-
-  .home-bio :global(em) {
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-size: 1.05em;
-    letter-spacing: -0.005em;
+    text-wrap: pretty;
   }
 
   .chip-phrase {
     white-space: nowrap;
   }
 
-  .home-headshot {
-    width: 240px;
-    height: 300px;
-    border-radius: 0.375rem;
-    object-fit: cover;
+  .lead,
+  .portrait {
+    display: grid;
+    gap: 1.25rem;
+    align-content: start;
   }
 
-  .horizon-section {
+  .portrait {
+    align-self: start;
+    gap: 0.75rem;
+  }
+
+  .portrait img {
+    width: 100%;
+    max-width: 10rem;
+    height: auto;
+  }
+
+  .horizon {
+    margin-top: 3rem;
+  }
+
+  .section {
     margin-top: 4rem;
   }
 
-  @media (max-width: 640px) {
-    .home-header {
-      grid-template-columns: 1fr;
+  .section-head {
+    margin-bottom: 1rem;
+  }
+
+  .section-head .heading2 {
+    margin-bottom: 0;
+  }
+
+  .entry {
+    padding: 0.5rem 0;
+  }
+
+  .entry-title {
+    font-weight: 500;
+    color: var(--color-theme-heading);
+  }
+
+  .entry-desc {
+    display: block;
+  }
+
+  .entry-figure {
+    width: 100%;
+    height: auto;
+    margin-bottom: 0.75rem;
+  }
+
+  .art {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .art-piece {
+    display: grid;
+    gap: 0.25rem;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .art-piece img {
+    width: 100%;
+    height: auto;
+    margin-bottom: 0.5rem;
+  }
+
+  .art-line {
+    font-style: italic;
+    color: var(--color-theme-muted);
+  }
+
+  @media (min-width: 40rem) {
+    .art {
+      grid-template-columns: 1fr 1fr;
     }
-    .home-headshot {
-      width: 180px;
-      height: 225px;
-      justify-self: start;
-    }
-    .home-tagline {
-      font-size: 1.625rem;
+  }
+
+  @media (min-width: 48rem) {
+    .portrait img {
+      max-width: none;
     }
 
-    .horizon-section {
-      margin-top: 3rem;
+    .opening {
+      font-size: 2rem;
     }
   }
 </style>

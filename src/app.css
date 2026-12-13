@@ -39,8 +39,8 @@
   --color-warm-800: #2d2c27;
 
   /* Fonts */
-  --font-sans: "Source Sans 3", system-ui, sans-serif;
   --font-serif: "Newsreader", Georgia, serif;
+  --default-font-family: var(--font-serif);
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
   /* Animations */
@@ -184,7 +184,8 @@ html {
 }
 
 body {
-  @apply py-12 leading-relaxed sm:py-24 md:py-32;
+  @apply py-6 leading-relaxed sm:py-8;
+  font-size: 1.1875rem;
   background: var(--color-theme-bg);
   color: var(--color-theme-text);
   transition:
@@ -224,7 +225,6 @@ hr {
 
 .heading2 {
   margin-bottom: 1.25rem;
-  font-family: var(--font-serif);
   font-size: 1.625rem;
   font-weight: 400;
   line-height: 1.2;
@@ -232,147 +232,45 @@ hr {
   color: var(--color-theme-heading);
 }
 
-/* Shared list-row used by home selected-work, /writing, /projects */
-.work-link {
+/* Margin notes, the site's signature device. A .margin-row is one block of content
+   followed by an optional second child (a .margin-note, or a figure such as the
+   headshot). Wide screens set the second child in a right-hand margin column beside
+   its block; narrow ones drop it directly underneath. Plain global classes, so
+   markdown posts can use them too. */
+.margin-row {
   display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 1rem;
-  padding: 0.75rem 0;
-  text-decoration: none;
-  color: inherit;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 0.5rem;
 }
 
-.work-link .work-name {
-  font-weight: 500;
-  color: var(--color-theme-heading);
-}
-
-.work-link .work-title {
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  text-underline-offset: 3px;
-  transition: text-decoration-color 0.2s;
-}
-
-.work-link:hover .work-title,
-.work-link:focus-visible .work-title {
-  text-decoration-color: var(--color-theme-accent);
-}
-
-/* Dates and other row metadata: quiet, tabular, in the body face. */
-.meta {
+.margin-note {
+  padding-left: 0.75rem;
+  border-left: 1px solid var(--color-theme-border);
   font-size: 0.9375rem;
-  font-weight: 400;
-  color: var(--color-theme-subtle);
-  font-variant-numeric: tabular-nums;
-}
-
-.work-link .work-desc {
-  color: var(--color-theme-text);
-}
-
-.work-arrow {
-  display: inline;
-  margin-top: -2px;
-  margin-left: 2px;
-  opacity: 0.5;
-  transition:
-    transform 0.2s,
-    color 0.2s,
-    opacity 0.2s;
-}
-
-.work-link:hover .work-arrow {
-  transform: translate(1px, -1px);
-  opacity: 1;
-}
-
-@media (max-width: 640px) {
-  .work-link {
-    grid-template-columns: 1fr;
-    gap: 0.25rem;
-  }
-}
-
-/* Two-column CV row used on /experience */
-.cv-row {
-  display: grid;
-  grid-template-columns: 7rem 1fr;
-  gap: 1.25rem;
-  padding: 0.625rem 0;
-  align-items: baseline;
-}
-
-.cv-period {
-  color: var(--color-theme-subtle);
-  font-size: 0.9375rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.cv-content .cv-role {
-  color: var(--color-theme-heading);
-  font-weight: 500;
-}
-
-.cv-content .cv-org {
+  font-style: italic;
+  line-height: 1.45;
   color: var(--color-theme-muted);
 }
 
-.cv-content ul {
-  list-style: none;
-  padding: 0;
-  margin: 0.375rem 0 0;
-}
-
-.cv-content ul li {
-  color: var(--color-theme-text);
-  padding-left: 1rem;
-  position: relative;
-  margin-top: 0.125rem;
-  font-size: 1rem;
-}
-
-.cv-content ul li::before {
-  content: "·";
-  position: absolute;
-  left: 0.25rem;
-  color: var(--color-theme-subtle);
-}
-
-@media (max-width: 640px) {
-  .cv-row {
-    grid-template-columns: 1fr;
-    gap: 0.25rem;
+@media (min-width: 48rem) {
+  .margin-row {
+    grid-template-columns: minmax(0, 1fr) 13rem;
+    column-gap: 2rem;
+    align-items: baseline;
   }
-}
 
-.text-black {
-  color: var(--color-theme-heading) !important;
-}
-
-.text-neutral-700,
-.text-warm-600 {
-  color: var(--color-theme-text) !important;
+  .margin-note {
+    padding-left: 0;
+    border-left: 0;
+  }
 }
 
 .text-warm-500 {
   color: var(--color-theme-muted) !important;
 }
 
-.text-warm-400,
-.text-warm-200,
-.text-warm-50 {
-  color: var(--color-theme-subtle) !important;
-}
-
-.border-warm-100 {
-  border-color: var(--color-theme-border) !important;
-}
-
 /* Essay body — mdsvex output, so these must stay global (unscoped). */
 .prose {
-  font-family: var(--font-serif);
-  font-size: 1.1875rem;
   line-height: 1.7;
   color: var(--color-theme-text);
 }
@@ -397,7 +295,6 @@ hr {
 }
 
 .prose h3 {
-  font-family: var(--font-sans);
   font-size: 1.125rem;
   font-weight: 600;
   color: var(--color-theme-muted);
@@ -479,19 +376,4 @@ hr {
 .prose hr {
   margin-top: 2.5em;
   margin-bottom: 2.5em;
-}
-
-/* Scroll reveal animations */
-@media (prefers-reduced-motion: no-preference) {
-  .reveal {
-    opacity: 0;
-    transform: translateY(6px);
-    transition:
-      opacity 0.4s var(--ease-contemplative),
-      transform 0.4s var(--ease-contemplative);
-  }
-  .reveal.in-view {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }

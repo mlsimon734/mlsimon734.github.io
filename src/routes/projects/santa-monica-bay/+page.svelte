@@ -4,13 +4,13 @@
 </script>
 
 <Seo
-  title="Last Light · Santa Monica Bay"
-  path="/projects/last-light"
+  title="Santa Monica Bay"
+  path="/projects/santa-monica-bay"
   description="The Pacific off Los Angeles at this moment, rebuilt from the position of the sun and today's weather as drifting points of light."
 />
 
-<div class="layout-md text-lg">
-  <h1 class="heading2">last light</h1>
+<div class="layout-md">
+  <h1 class="heading2">santa monica bay</h1>
   <p class="lede">
     The bay off Santa Monica as it is right now, rebuilt from the sun, the moon, and today's
     weather.
@@ -52,7 +52,7 @@
       >. Built with <a href="https://github.com/vercel-labs/vgpu" class="link">vgpu</a> on WebGPU.
     </p>
   </details>
-  <a href="/projects/last-light/webgl" class="link">The earlier WebGL version</a>
+  <a href="/projects/santa-monica-bay/webgl" class="link">The earlier WebGL version</a>
 </div>
 
 <style>
