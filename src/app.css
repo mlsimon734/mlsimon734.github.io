@@ -265,6 +265,34 @@ hr {
   }
 }
 
+/* Lists of work: a heading with its margin note, then one .entry per item. */
+.section-head {
+  margin-bottom: 1rem;
+}
+
+.section-head .heading2 {
+  margin-bottom: 0;
+}
+
+.entry {
+  padding: 0.5rem 0;
+}
+
+.entry-title {
+  font-weight: 500;
+  color: var(--color-theme-heading);
+}
+
+.entry-desc {
+  display: block;
+}
+
+.entry-figure {
+  width: 100%;
+  height: auto;
+  margin-bottom: 0.75rem;
+}
+
 .text-warm-500 {
   color: var(--color-theme-muted) !important;
 }

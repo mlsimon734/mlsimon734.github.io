@@ -17,7 +17,17 @@ const PAGES: SitemapPage[] = [
   {
     path: "/",
     priority: "1.0",
-    sources: ["src/routes/+page.svelte", "src/routes/+page.ts", "src/lib", "src/posts"],
+    sources: ["src/routes/+page.svelte", "src/lib"],
+  },
+  {
+    path: "/research",
+    priority: "0.8",
+    sources: ["src/routes/research"],
+  },
+  {
+    path: "/writing",
+    priority: "0.8",
+    sources: ["src/routes/writing/+page.svelte", "src/routes/writing/+page.ts", "src/posts"],
   },
   {
     path: "/projects/santa-monica-bay",

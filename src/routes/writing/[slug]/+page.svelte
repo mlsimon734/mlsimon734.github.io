@@ -23,7 +23,7 @@
 
 <article class="layout-md">
   <header class="mb-10">
-    <a href="/#writing" class="essay-back">Writing</a>
+    <a href="/writing" class="essay-back">Writing</a>
     <h1 class="essay-title">{data.meta.title}</h1>
     <p class="essay-meta">
       <time datetime={data.meta.date}>{formatted}</time>

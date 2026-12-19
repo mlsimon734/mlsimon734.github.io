@@ -7,8 +7,6 @@
   import ExcavaiteLogo from "#lib/components/logos/ExcavaiteLogo.svelte";
   import Seo from "#lib/components/Seo.svelte";
 
-  let { data } = $props();
-
   const orgColor = {
     ucla: { light: "#2774AE", dark: "#5fa3d9" },
     excavaite: { light: "#d97706", dark: "#fbbf24" },
@@ -17,41 +15,6 @@
     agrofocal: { light: "#4d7c0f", dark: "#a3e635" },
     cdl: { light: "#111827", dark: "#e5e7eb" },
   };
-
-  type Figure = { src: string; alt: string; width: number; height: number };
-
-  type Research = {
-    title: string;
-    desc: string;
-    note: string;
-    href?: string;
-    image?: Figure;
-  };
-
-  const research: Research[] = [
-    {
-      title: "Syrup",
-      desc: "An intermediate representation for bidirectional human-AI scientific reasoning.",
-      note: "with Y. Xiao, N. Agarwal and E. Jun. Under review, 2026.",
-    },
-    {
-      title: "SimGen",
-      desc: "Simulator-conditioned driving scene generation.",
-      note: "NeurIPS 2024.",
-    },
-    {
-      title: "Adaptive Thinking",
-      desc: "A chat that sets Claude's thinking budget from how hard the question looks, scored as you type.",
-      note: "CS239, spring 2025.",
-      href: "https://github.com/mlsimon734/cs239-hci-adaptive-thinking",
-    },
-    {
-      title: "CLIP explainability",
-      desc: "How CLIP's representations shift as its pre-training data scales.",
-      note: "2023.",
-      href: "https://ucladeepvision.github.io/CS188-Projects-2023Winter/2023/03/29/team33-CLIP-CoCa.html",
-    },
-  ];
 
   type Art = { title: string; line: string; href: string; image: string };
 
@@ -69,13 +32,6 @@
       image: "/work/santa-monica-bay.jpg",
     },
   ];
-
-  const monthYear = (date: string): string =>
-    new Date(`${date}T00:00:00Z`).toLocaleDateString("en-US", {
-      year: "numeric",
-      month: "short",
-      timeZone: "UTC",
-    });
 </script>
 
 <Seo type="profile" />
@@ -187,40 +143,6 @@
     <AsciiHorizon />
   </div>
 
-  <section id="research" class="section">
-    <div class="margin-row section-head">
-      <h2 class="heading2">Research</h2>
-      <p class="margin-note">Floodgates soon to open.</p>
-    </div>
-    <ul>
-      {#each research as item (item.title)}
-        <li class="margin-row entry">
-          <div>
-            {#if item.image}
-              <img
-                src={item.image.src}
-                alt={item.image.alt}
-                width={item.image.width}
-                height={item.image.height}
-                loading="lazy"
-                class="entry-figure"
-              />
-            {/if}
-            {#if item.href}
-              <a href={item.href} class="link entry-title" target="_blank" rel="noopener noreferrer"
-                >{item.title}</a
-              >
-            {:else}
-              <span class="entry-title">{item.title}</span>
-            {/if}
-            <span class="entry-desc">{item.desc}</span>
-          </div>
-          <p class="margin-note">{item.note}</p>
-        </li>
-      {/each}
-    </ul>
-  </section>
-
   <section id="art" class="section">
     <div class="margin-row section-head">
       <h2 class="heading2">Art</h2>
@@ -236,26 +158,6 @@
             <span class="link entry-title">{piece.title}</span>
             <span class="art-line">{piece.line}</span>
           </a>
-        </li>
-      {/each}
-    </ul>
-  </section>
-
-  <section id="writing" class="section">
-    <div class="margin-row section-head">
-      <h2 class="heading2">Writing</h2>
-      <p class="margin-note">More coming as I write them.</p>
-    </div>
-    <ul>
-      {#each data.posts as post (post.slug)}
-        <li class="margin-row entry">
-          <div>
-            <a href="/writing/{post.slug}" class="link entry-title">{post.title}</a>
-            <span class="entry-desc">{post.description}</span>
-          </div>
-          <p class="margin-note">
-            <time datetime={post.date}>{monthYear(post.date)}</time>{#if post.draft}, draft{/if}
-          </p>
         </li>
       {/each}
     </ul>
@@ -304,33 +206,6 @@
 
   .section {
     margin-top: 4rem;
-  }
-
-  .section-head {
-    margin-bottom: 1rem;
-  }
-
-  .section-head .heading2 {
-    margin-bottom: 0;
-  }
-
-  .entry {
-    padding: 0.5rem 0;
-  }
-
-  .entry-title {
-    font-weight: 500;
-    color: var(--color-theme-heading);
-  }
-
-  .entry-desc {
-    display: block;
-  }
-
-  .entry-figure {
-    width: 100%;
-    height: auto;
-    margin-bottom: 0.75rem;
   }
 
   .art {

@@ -1,7 +1,17 @@
 <script lang="ts">
   import { onMount } from "svelte";
+  import { page } from "$app/state";
 
   const THEME_STORAGE_KEY = "theme";
+
+  const nav = [
+    { href: "/research", label: "research" },
+    { href: "/writing", label: "writing" },
+  ];
+
+  // A section owns its subpages too, so /writing/<slug> counts as writing.
+  const isCurrent = (href: string): boolean =>
+    page.url.pathname === href || page.url.pathname.startsWith(`${href}/`);
 
   let theme: "light" | "dark" = $state("light");
 
@@ -20,15 +30,22 @@
 <header class="layout-md">
   <div class="header-content">
     <a href="/" class="name">Michael Simon</a>
-    <button
-      type="button"
-      class="theme-toggle"
-      onclick={toggleTheme}
-      aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-      aria-pressed={theme === "dark"}
-    >
-      {theme === "dark" ? "light" : "dark"}
-    </button>
+    <nav class="nav">
+      {#each nav as item (item.href)}
+        <a href={item.href} class="quiet" aria-current={isCurrent(item.href) ? "page" : undefined}
+          >{item.label}</a
+        >
+      {/each}
+      <button
+        type="button"
+        class="quiet"
+        onclick={toggleTheme}
+        aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+        aria-pressed={theme === "dark"}
+      >
+        {theme === "dark" ? "light" : "dark"}
+      </button>
+    </nav>
   </div>
 </header>
 
@@ -59,18 +76,26 @@
     text-underline-offset: 3px;
   }
 
-  .theme-toggle {
+  .nav {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+  }
+
+  .quiet {
     padding: 0;
     border: 0;
     background: none;
     color: var(--color-theme-muted);
     font: inherit;
     font-size: 1rem;
+    text-decoration: none;
     cursor: pointer;
     transition: color 0.2s;
   }
 
-  .theme-toggle:hover {
+  .quiet:hover,
+  .quiet[aria-current="page"] {
     color: var(--color-theme-heading);
   }
 </style>

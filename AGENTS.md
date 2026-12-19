@@ -56,10 +56,13 @@ Warm sunset theme using CSS custom properties:
 
 ## Patterns
 
-- The site is one page: `/` carries the bio, research, art and writing, with the ASCII horizon
-  between the bio and the work. The only other routes are the art pieces under `/projects/*` and the
-  posts under `/writing/[slug]`; a back link on one points at its homepage anchor (`/#art`,
-  `/#writing`).
+- The site has three destinations, named by plain-word links in the header: `/` carries the bio, the
+  ASCII horizon and the art; `/research` lists the research; `/writing` lists the posts. Under them
+  sit the art pieces at `/projects/*` and the posts at `/writing/[slug]`, whose back link points at
+  `/writing`. The homepage keeps `id="art"` so links can land on the art.
+- The lists share their styles (`.section-head`, `.entry`, `.entry-title`, `.entry-desc`,
+  `.entry-figure`) as global classes in `src/app.css`. A page's `<h1>` is a lowercase `.heading2`,
+  as on the art pages.
 - Margin notes are the signature device: a `.margin-row` holds a block and an optional second child
   (usually a `.margin-note`), set in a right-hand margin column on wide screens and directly under
   the block on narrow ones. They are global classes in `src/app.css`, so markdown posts can use them
