@@ -92,3 +92,8 @@ markup comes from mdsvex rather than a `.svelte` file.
 
 **Gotcha:** mdsvex parses `{` as a Svelte expression. Escape literal braces as `\{`, or put the run
 inside a fenced code block.
+
+**Gotcha:** mdsvex 1.x has its own parser, not CommonMark. Write italics as `_x_` and bold as
+`**x**`: `*x*` renders bold and `__x__` renders italic. Skip `@mdsvex/migrate` on posts, since it
+rewrites bold to `*x*`, which Prettier then turns into italics. Bare URLs need `<https://…>`, a hard
+line break is a trailing `\`, and in prose `--` is an en dash and `---` an em dash.
