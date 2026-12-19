@@ -15,23 +15,6 @@
     agrofocal: { light: "#4d7c0f", dark: "#a3e635" },
     cdl: { light: "#111827", dark: "#e5e7eb" },
   };
-
-  type Art = { title: string; line: string; href: string; image: string };
-
-  const art: Art[] = [
-    {
-      title: "Overgrown",
-      line: "An alley at night, strung with lights, as a million drifting grains.",
-      href: "/projects/overgrown",
-      image: "/work/overgrown.jpg",
-    },
-    {
-      title: "Santa Monica Bay",
-      line: "The bay at the current minute, as a million particles.",
-      href: "/projects/santa-monica-bay",
-      image: "/work/santa-monica-bay.jpg",
-    },
-  ];
 </script>
 
 <Seo type="profile" />
@@ -142,26 +125,6 @@
   <div class="horizon">
     <AsciiHorizon />
   </div>
-
-  <section id="art" class="section">
-    <div class="margin-row section-head">
-      <h2 class="heading2">Art</h2>
-      <p class="margin-note">
-        The horizon above is the third piece. It follows Los Angeles time and live weather.
-      </p>
-    </div>
-    <ul class="art">
-      {#each art as piece (piece.href)}
-        <li>
-          <a href={piece.href} class="art-piece">
-            <img src={piece.image} alt="" width="1200" height="800" loading="lazy" />
-            <span class="link entry-title">{piece.title}</span>
-            <span class="art-line">{piece.line}</span>
-          </a>
-        </li>
-      {/each}
-    </ul>
-  </section>
 </div>
 
 <style>
@@ -202,39 +165,6 @@
 
   .horizon {
     margin-top: 3rem;
-  }
-
-  .section {
-    margin-top: 4rem;
-  }
-
-  .art {
-    display: grid;
-    gap: 2rem;
-  }
-
-  .art-piece {
-    display: grid;
-    gap: 0.25rem;
-    color: inherit;
-    text-decoration: none;
-  }
-
-  .art-piece img {
-    width: 100%;
-    height: auto;
-    margin-bottom: 0.5rem;
-  }
-
-  .art-line {
-    font-style: italic;
-    color: var(--color-theme-muted);
-  }
-
-  @media (min-width: 40rem) {
-    .art {
-      grid-template-columns: 1fr 1fr;
-    }
   }
 
   @media (min-width: 48rem) {

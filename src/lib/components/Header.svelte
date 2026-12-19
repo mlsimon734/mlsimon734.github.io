@@ -7,6 +7,7 @@
   const nav = [
     { href: "/research", label: "research" },
     { href: "/writing", label: "writing" },
+    { href: "/misc", label: "misc" },
   ];
 
   // A section owns its subpages too, so /writing/<slug> counts as writing.
@@ -57,13 +58,15 @@
   .header-content {
     display: flex;
     justify-content: space-between;
+    flex-wrap: wrap;
     align-items: baseline;
-    gap: 1rem;
+    gap: 0.25rem 1rem;
     padding-bottom: 1rem;
   }
 
   .name {
     font-size: 1.25rem;
+    white-space: nowrap;
     font-weight: 600;
     color: var(--color-theme-heading);
     text-decoration: none;
@@ -79,7 +82,8 @@
   .nav {
     display: flex;
     align-items: baseline;
-    gap: 1rem;
+    /* Tightens on a phone so the name and all four words stay on one line. */
+    gap: clamp(0.75rem, 2.5vw, 1rem);
   }
 
   .quiet {

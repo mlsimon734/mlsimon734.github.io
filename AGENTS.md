@@ -56,10 +56,13 @@ Warm sunset theme using CSS custom properties:
 
 ## Patterns
 
-- The site has three destinations, named by plain-word links in the header: `/` carries the bio, the
-  ASCII horizon and the art; `/research` lists the research; `/writing` lists the posts. Under them
-  sit the art pieces at `/projects/*` and the posts at `/writing/[slug]`, whose back link points at
-  `/writing`. The homepage keeps `id="art"` so links can land on the art.
+- The site has four destinations, named by plain-word links in the header: `/` carries the bio and
+  the ASCII horizon; `/research` lists the research; `/writing` lists the posts; `/misc` holds
+  everything else (side projects, quotes, links) as short labelled lists. Under them sit the art
+  pieces at `/projects/*`, linked from `/misc`, and the posts at `/writing/[slug]`, whose back link
+  points at `/writing`.
+- `/misc` is a markdown page, `src/routes/misc/+page.md`: a `###` label and a bullet list per
+  section, styled by `.prose`. Add a section by adding a label and a list.
 - The lists share their styles (`.section-head`, `.entry`, `.entry-title`, `.entry-desc`,
   `.entry-figure`) as global classes in `src/app.css`. A page's `<h1>` is a lowercase `.heading2`,
   as on the art pages.
