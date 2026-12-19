@@ -11,7 +11,6 @@ declare global {
   }
 
   const __LAST_UPDATE__: string;
-  const __CURRENT_YEAR__: string;
 }
 
 export {};

@@ -5,11 +5,11 @@
 
 <Seo
   title="Ocean Sunset Particles"
-  path="/projects/last-light/webgl"
+  path="/projects/santa-monica-bay/webgl"
   description="A particle study of sunset over the Pacific: a quiet sky and ribbons of light moving across the water."
 />
 
-<div class="layout-md text-lg">
+<div class="layout-md">
   <section>
     <h1 class="heading2">ocean sunset particles</h1>
     <p class="lede">A quiet sky, a moving sea, and the last light on the water.</p>

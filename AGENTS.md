@@ -43,8 +43,7 @@ updates.
 
 ## Fonts
 
-- Serif: Newsreader (`--font-serif`)
-- Sans: Source Sans 3 (`--font-sans`)
+- Serif: Newsreader (`--font-serif`), the face for everything but code. There is no sans.
 - Mono: JetBrains Mono (`--font-mono`)
 
 ## Color Palette
@@ -57,10 +56,24 @@ Warm sunset theme using CSS custom properties:
 
 ## Patterns
 
-- `transition:fade` / `in:fly` for entrance animations
-- `inview` action (`src/lib/actions/inview.ts`) for scroll-triggered reveals
+- The site has four destinations, named by plain-word links in the header: `/` carries the bio and
+  the ASCII horizon; `/research` lists the research; `/writing` lists the posts; `/misc` holds
+  everything else (side projects, quotes, links) as short labelled lists. Under them sit the art
+  pieces at `/projects/*`, linked from `/misc`, and the posts at `/writing/[slug]`, whose back link
+  points at `/writing`.
+- `/misc` is a markdown page, `src/routes/misc/+page.md`: a `###` label and a bullet list per
+  section, styled by `.prose`. Add a section by adding a label and a list.
+- The lists share their styles (`.section-head`, `.entry`, `.entry-title`, `.entry-desc`,
+  `.entry-figure`) as global classes in `src/app.css`. A page's `<h1>` is a lowercase `.heading2`,
+  as on the art pages.
+- Margin notes are the signature device: a `.margin-row` holds a block and an optional second child
+  (usually a `.margin-note`), set in a right-hand margin column on wide screens and directly under
+  the block on narrow ones. They are global classes in `src/app.css`, so markdown posts can use them
+  as plain HTML.
+- No entrance or scroll animation, icon rows, or arrow glyphs on links. Type and spacing do the
+  work; links use the `.link` underline.
 - `aria-hidden="true"` on decorative elements
-- Respect `prefers-reduced-motion`
+- Respect `prefers-reduced-motion` (the horizon and particle pieces do)
 
 ## Blog Posts
 
@@ -80,11 +93,11 @@ draft: true # optional
 ```
 
 - The filename is the slug: `src/posts/lobsters-first.md` → `/writing/lobsters-first`.
-- `draft: true` keeps a post out of the index, the sitemap, and the prerendered build, and marks it
-  `noindex`. Drafts still render in `bun run dev` so you can read them in place.
-- `/writing` and `/writing/[slug]` are prerendered; `entries()` in
-  `src/routes/writing/[slug]/+page.ts` enumerates published posts so nothing depends on the crawler
-  finding a link.
+- `draft: true` keeps a post out of the homepage list, the sitemap, and the prerendered build, and
+  marks it `noindex`. Drafts still render in `bun run dev` so you can read them in place.
+- The homepage lists posts through `src/routes/+page.ts`. `/writing/[slug]` is prerendered;
+  `entries()` in `src/routes/writing/[slug]/+page.ts` enumerates published posts so nothing depends
+  on the crawler finding a link.
 - `src/routes/sitemap.xml/+server.ts` picks up posts automatically.
 
 Body styles live in the global `.prose` block in `src/app.css` — they must stay unscoped, since the

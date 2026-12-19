@@ -4,13 +4,13 @@
 </script>
 
 <Seo
-  title="Floravenge"
-  path="/projects/floravenge"
+  title="Overgrown"
+  path="/projects/overgrown"
   description="An overgrown alley at night, strung with lights, drawn as a million drifting points."
 />
 
-<div class="layout-md text-lg">
-  <h1 class="heading2">floravenge</h1>
+<div class="layout-md">
+  <h1 class="heading2">overgrown</h1>
   <p class="lede">
     An alley gone back to forest at night, strung with lights, with a door left open at the end.
   </p>
