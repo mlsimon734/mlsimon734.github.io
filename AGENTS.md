@@ -51,27 +51,17 @@ updates.
 Warm sunset theme using CSS custom properties:
 
 - `--color-warm-*` (50–800) — warm neutrals
-- `--color-sunset-amber-*` (50–500) — primary accent
-- `--color-sunset-orange-*` (400–500) — secondary accent
+- `--color-sunset-amber-*` (100, 400) — selection and focus rings
+- `--color-theme-*` — what components should use; `--color-theme-accent` underlines links
 
 ## Patterns
 
-- The site has four destinations, named by plain-word links in the header: `/` carries the bio and
-  the ASCII horizon; `/research` lists the research; `/writing` lists the posts; `/misc` holds
-  everything else (side projects, quotes, links) as short labelled lists. Under them sit the art
-  pieces at `/projects/*`, linked from `/misc`, and the posts at `/writing/[slug]`, whose back link
-  points at `/writing`.
-- `/misc` is a markdown page, `src/routes/misc/+page.md`: a `###` label and a bullet list per
-  section, styled by `.prose`. Add a section by adding a label and a list.
-- The lists share their styles (`.section-head`, `.entry`, `.entry-title`, `.entry-desc`,
-  `.entry-figure`) as global classes in `src/app.css`. A page's `<h1>` is a lowercase `.heading2`,
-  as on the art pages.
-- Margin notes are the signature device: a `.margin-row` holds a block and an optional second child
-  (usually a `.margin-note`), set in a right-hand margin column on wide screens and directly under
-  the block on narrow ones. They are global classes in `src/app.css`, so markdown posts can use them
-  as plain HTML.
-- No entrance or scroll animation, icon rows, or arrow glyphs on links. Type and spacing do the
-  work; links use the `.link` underline.
+- The header links three pages: `/research`, `/writing` and `/misc`. The home page is the bio and
+  the ASCII horizon. The art pieces live under `/misc/*`.
+- `/research` and `/misc` are markdown (`+page.md`): a `###` label and a bullet list per section,
+  styled by `.prose`. Add a section by adding a label and a list.
+- Keep copy literal, including loading and error text. No taglines, margin notes, entrance or scroll
+  animation, icon rows, or arrow glyphs on links.
 - `aria-hidden="true"` on decorative elements
 - Respect `prefers-reduced-motion` (the horizon and particle pieces do)
 

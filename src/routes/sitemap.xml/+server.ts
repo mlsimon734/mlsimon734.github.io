@@ -32,17 +32,17 @@ const PAGES: SitemapPage[] = [
   {
     path: "/misc",
     priority: "0.6",
-    sources: ["src/routes/misc"],
+    sources: ["src/routes/misc/+page.md"],
   },
   {
-    path: "/projects/santa-monica-bay",
+    path: "/misc/santa-monica-bay",
     priority: "0.6",
-    sources: ["src/routes/projects/santa-monica-bay", "src/lib/particles/vgpu"],
+    sources: ["src/routes/misc/santa-monica-bay", "src/lib/particles/vgpu"],
   },
   {
-    path: "/projects/overgrown",
+    path: "/misc/overgrown",
     priority: "0.6",
-    sources: ["src/routes/projects/overgrown", "src/lib/particles/forest"],
+    sources: ["src/routes/misc/overgrown", "src/lib/particles/forest"],
   },
 ];
 

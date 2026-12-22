@@ -2,30 +2,8 @@
 
 @theme {
   /* Warm sunset amber scale */
-  --color-sunset-amber-50: #fffbeb;
   --color-sunset-amber-100: #fef3c7;
-  --color-sunset-amber-200: #fde68a;
-  --color-sunset-amber-300: #fcd34d;
   --color-sunset-amber-400: #fbbf24;
-  --color-sunset-amber-500: #f59e0b;
-
-  /* Secondary warm orange */
-  --color-sunset-orange-400: #fb923c;
-  --color-sunset-orange-500: #f97316;
-
-  /* Cool contrast navy */
-  --color-sunset-navy-700: #1e3a5f;
-  --color-sunset-navy-800: #172e4a;
-  --color-sunset-navy-900: #0f1f35;
-
-  /* Reflection transition intermediates */
-  --color-sunset-reflect-warm: #e0a870;
-  --color-sunset-reflect-cool: #8fb8cc;
-
-  /* Lighter blues/slate for visible text on dark bg */
-  --color-sunset-blue-300: #7dd3fc;
-  --color-sunset-blue-400: #60a5fa;
-  --color-sunset-slate-400: #94a3b8;
 
   /* Warm neutrals replacing pure gray */
   --color-warm-50: #fafaf8;
@@ -232,69 +210,17 @@ hr {
   color: var(--color-theme-heading);
 }
 
-/* Margin notes, the site's signature device. A .margin-row is one block of content
-   followed by an optional second child (a .margin-note, or a figure such as the
-   headshot). Wide screens set the second child in a right-hand margin column beside
-   its block; narrow ones drop it directly underneath. Plain global classes, so
-   markdown posts can use them too. */
-.margin-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  row-gap: 0.5rem;
+/* The art pieces run wider than the text. */
+.bleed {
+  width: min(100%, 88rem);
+  margin: 0 auto;
+  padding: 0 clamp(0rem, 3vw, 2rem);
 }
 
-.margin-note {
-  padding-left: 0.75rem;
-  border-left: 1px solid var(--color-theme-border);
-  font-size: 0.9375rem;
-  font-style: italic;
-  line-height: 1.45;
-  color: var(--color-theme-muted);
-}
-
-@media (min-width: 48rem) {
-  .margin-row {
-    grid-template-columns: minmax(0, 1fr) 13rem;
-    column-gap: 2rem;
-    align-items: baseline;
+@media (max-width: 639px) {
+  .bleed figcaption {
+    padding-inline: 1rem;
   }
-
-  .margin-note {
-    padding-left: 0;
-    border-left: 0;
-  }
-}
-
-/* Lists of work: a heading with its margin note, then one .entry per item. */
-.section-head {
-  margin-bottom: 1rem;
-}
-
-.section-head .heading2 {
-  margin-bottom: 0;
-}
-
-.entry {
-  padding: 0.5rem 0;
-}
-
-.entry-title {
-  font-weight: 500;
-  color: var(--color-theme-heading);
-}
-
-.entry-desc {
-  display: block;
-}
-
-.entry-figure {
-  width: 100%;
-  height: auto;
-  margin-bottom: 0.75rem;
-}
-
-.text-warm-500 {
-  color: var(--color-theme-muted) !important;
 }
 
 /* Essay body — mdsvex output, so these must stay global (unscoped). */
@@ -342,12 +268,11 @@ hr {
 
 .prose ul,
 .prose ol {
-  padding-left: 1.5rem;
+  padding-left: 1.25rem;
 }
 
 .prose ul {
-  list-style: none;
-  padding-left: 1.125rem;
+  list-style: disc;
 }
 
 .prose ol {
@@ -358,15 +283,7 @@ hr {
   margin-top: 0.4em;
 }
 
-.prose ul > li {
-  position: relative;
-  padding-left: 0.875rem;
-}
-
-.prose ul > li::before {
-  content: "·";
-  position: absolute;
-  left: 0;
+.prose li::marker {
   color: var(--color-theme-subtle);
 }
 

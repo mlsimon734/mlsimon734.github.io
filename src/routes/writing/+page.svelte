@@ -18,20 +18,13 @@
 />
 
 <div class="layout-md">
-  <div class="margin-row section-head">
-    <h1 class="heading2">writing</h1>
-    <p class="margin-note">More coming as I write them.</p>
-  </div>
-  <ul>
+  <h1 class="heading2">writing</h1>
+  <ul class="prose">
     {#each data.posts as post (post.slug)}
-      <li class="margin-row entry">
-        <div>
-          <a href="/writing/{post.slug}" class="link entry-title">{post.title}</a>
-          <span class="entry-desc">{post.description}</span>
-        </div>
-        <p class="margin-note">
-          <time datetime={post.date}>{monthYear(post.date)}</time>{#if post.draft}, draft{/if}
-        </p>
+      <li>
+        <a href="/writing/{post.slug}">{post.title}</a>,
+        <time datetime={post.date}>{monthYear(post.date)}</time>{#if post.draft}, draft{/if}
+        <br />{post.description}
       </li>
     {/each}
   </ul>

@@ -25,101 +25,91 @@
 <div class="layout-md">
   <h1 class="sr-only">Michael Simon</h1>
 
-  <section class="intro">
-    <div class="margin-row">
-      <div class="lead">
-        <p class="opening">
-          I'm Michael, an (accidental) CS PhD student at
-          <span class="chip-phrase">
-            <OrgChip
-              name="UCLA"
-              href="https://www.cs.ucla.edu"
-              color={orgColor.ucla.light}
-              darkColor={orgColor.ucla.dark}
-              logoSrc="/logos/ucla.png"
-            />,
-          </span>
-          advised by
-          <a href="https://emjun.github.io" class="link">Eunice Jun</a> at the
-          <span class="chip-phrase">
-            <OrgChip
-              name="C&DL"
-              href="https://ucla-cdl.org"
-              color={orgColor.cdl.light}
-              darkColor={orgColor.cdl.dark}
-              logoSrc="/logos/candle.svg"
-              ariaLabel="Computation & Discovery Lab"
-            />.
-          </span>
-        </p>
-        <p>
-          I work on HCI and AI, building models and software that help people think, learn, and
-          create. Right now that mostly means Syrup, an intermediate representation for scientific
-          reasoning that people and models can both work on.
-        </p>
-        <p>
-          I recently CTO'd at
-          <span class="chip-phrase">
-            <OrgChip
-              name="Excavaite"
-              href="https://excavaite.com"
-              color={orgColor.excavaite.light}
-              darkColor={orgColor.excavaite.dark}
-              logo={excavaiteLogo}
-            />,
-          </span>
-          an agentic intellectual property mining and protection platform.
-        </p>
-      </div>
-      <div class="portrait">
-        <img src="/headshot.jpg" alt="" width="600" height="600" loading="eager" />
-      </div>
-    </div>
-
-    <div class="margin-row">
-      <p>
-        Previously, I worked at
+  <section class="bio">
+    <img src="/headshot.jpg" alt="" width="600" height="600" />
+    <p>
+      I'm an (accidental) CS PhD student at
+      <span class="chip-phrase">
         <OrgChip
-          name="Meta"
-          href="https://about.meta.com"
-          color={orgColor.meta.light}
-          darkColor={orgColor.meta.dark}
-          icon={SiMeta}
-        />
-        on CodeGen and at
+          name="UCLA"
+          href="https://www.cs.ucla.edu"
+          color={orgColor.ucla.light}
+          darkColor={orgColor.ucla.dark}
+          logoSrc="/logos/ucla.png"
+        />,
+      </span>
+      advised by
+      <a href="https://emjun.github.io" class="link">Eunice Jun</a> at the
+      <span class="chip-phrase">
         <OrgChip
-          name="Confluent"
-          href="https://www.confluent.io"
-          color={orgColor.confluent.light}
-          darkColor={orgColor.confluent.dark}
-          logo={confluentLogo}
-        />
-        on core Kafka metadata. Earlier, I trained CV models for grape and leaf-mineral analysis at
-        <span class="chip-phrase">
-          <OrgChip
-            name="Agrofocal"
-            href="https://www.agrofocal.com"
-            color={orgColor.agrofocal.light}
-            darkColor={orgColor.agrofocal.dark}
-            logoSrc="/logos/agrofocal.ico"
-          />,
-        </span>
-        and explored diffusion for autonomous-vehicle perception in the
-        <span class="chip-phrase">
-          <OrgChip
-            name="UCLA VAIL Lab"
-            href="https://bzhou.ucla.edu"
-            color={orgColor.ucla.light}
-            darkColor={orgColor.ucla.dark}
-            logoSrc="/logos/ucla.png"
-          />.
-        </span>
-      </p>
-    </div>
+          name="C&DL"
+          href="https://ucla-cdl.org"
+          color={orgColor.cdl.light}
+          darkColor={orgColor.cdl.dark}
+          logoSrc="/logos/candle.svg"
+          ariaLabel="Computation & Discovery Lab"
+        />.
+      </span>
+    </p>
+    <p>
+      I work on HCI and AI, building models and software that help people think, learn, and create.
+      Right now that mostly means Syrup, an intermediate representation for scientific reasoning
+      that people and models can both work on.
+    </p>
+    <p>
+      I recently CTO'd at
+      <span class="chip-phrase">
+        <OrgChip
+          name="Excavaite"
+          href="https://excavaite.com"
+          color={orgColor.excavaite.light}
+          darkColor={orgColor.excavaite.dark}
+          logo={excavaiteLogo}
+        />,
+      </span>
+      an agentic intellectual property mining and protection platform.
+    </p>
 
-    <div class="margin-row">
-      <SocialLinks />
-    </div>
+    <p>
+      Previously, I worked at
+      <OrgChip
+        name="Meta"
+        href="https://about.meta.com"
+        color={orgColor.meta.light}
+        darkColor={orgColor.meta.dark}
+        icon={SiMeta}
+      />
+      on CodeGen and at
+      <OrgChip
+        name="Confluent"
+        href="https://www.confluent.io"
+        color={orgColor.confluent.light}
+        darkColor={orgColor.confluent.dark}
+        logo={confluentLogo}
+      />
+      on core Kafka metadata. Earlier, I trained CV models for grape and leaf-mineral analysis at
+      <span class="chip-phrase">
+        <OrgChip
+          name="Agrofocal"
+          href="https://www.agrofocal.com"
+          color={orgColor.agrofocal.light}
+          darkColor={orgColor.agrofocal.dark}
+          logoSrc="/logos/agrofocal.ico"
+        />,
+      </span>
+      and explored diffusion for autonomous-vehicle perception in the
+      <span class="chip-phrase">
+        <OrgChip
+          name="UCLA VAIL Lab"
+          href="https://bzhou.ucla.edu"
+          color={orgColor.ucla.light}
+          darkColor={orgColor.ucla.dark}
+          logoSrc="/logos/ucla.png"
+        />.
+      </span>
+    </p>
+
+    <SocialLinks />
   </section>
 
   <div class="horizon">
@@ -128,52 +118,23 @@
 </div>
 
 <style>
-  .intro {
-    display: grid;
-    gap: 1.25rem;
+  .bio > :global(p + p) {
+    margin-top: 1.25rem;
   }
 
-  .opening {
-    color: var(--color-theme-heading);
-    font-size: 1.875rem;
-    line-height: 1.25;
-    letter-spacing: -0.015em;
-    text-wrap: pretty;
+  .bio img {
+    float: right;
+    width: clamp(7rem, 30%, 13rem);
+    height: auto;
+    margin: 0.375rem 0 1rem 1.5rem;
   }
 
   .chip-phrase {
     white-space: nowrap;
   }
 
-  .lead,
-  .portrait {
-    display: grid;
-    gap: 1.25rem;
-    align-content: start;
-  }
-
-  .portrait {
-    align-self: start;
-    gap: 0.75rem;
-  }
-
-  .portrait img {
-    width: 100%;
-    max-width: 10rem;
-    height: auto;
-  }
-
   .horizon {
-    margin-top: 3rem;
-  }
-
-  @media (min-width: 48rem) {
-    .portrait img {
-      max-width: none;
-    }
-
-    .opening {
-      font-size: 2rem;
-    }
+    clear: both;
+    padding-top: 3rem;
   }
 </style>

@@ -5,7 +5,7 @@
 
 <Seo
   title="Ocean Sunset Particles"
-  path="/projects/santa-monica-bay/webgl"
+  path="/misc/santa-monica-bay/webgl"
   description="A particle study of sunset over the Pacific: a quiet sky and ribbons of light moving across the water."
 />
 
