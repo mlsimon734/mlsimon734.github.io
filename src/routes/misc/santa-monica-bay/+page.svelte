@@ -27,6 +27,5 @@
       >
       by cullenwebber. Built with <a href="https://github.com/vercel-labs/vgpu">vgpu</a> on WebGPU.
     </p>
-    <p><a href="/misc/santa-monica-bay/webgl">The earlier WebGL version</a></p>
   </div>
 </div>

@@ -587,6 +587,8 @@
 
   input[type="range"] {
     flex: 1;
+    /* Range inputs refuse to shrink below their built-in width without this. */
+    min-width: 0;
     height: 2.75rem;
     appearance: none;
     background: linear-gradient(

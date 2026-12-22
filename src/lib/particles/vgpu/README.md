@@ -4,8 +4,7 @@ The piece at `/misc/santa-monica-bay` renders Santa Monica Bay at the current mi
 cloud of grains, in the manner of
 [cullenwebber/three-ml-sharp](https://github.com/cullenwebber/three-ml-sharp): every grain carries
 GPU state, lives about a second, swirls away on a flow field and reforms at home, so the scene reads
-as a single-image reconstruction that keeps pouring away and coming back. The earlier Three.js ocean
-remains at `/misc/santa-monica-bay/webgl` for browsers without WebGPU.
+as a single-image reconstruction that keeps pouring away and coming back.
 
 ## Inputs
 

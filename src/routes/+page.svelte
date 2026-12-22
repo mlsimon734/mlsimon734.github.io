@@ -1,26 +1,10 @@
 <script lang="ts">
-  import { SiMeta } from "@icons-pack/svelte-simple-icons";
   import AsciiHorizon from "#lib/components/AsciiHorizon.svelte";
   import SocialLinks from "#lib/components/SocialLinks.svelte";
-  import OrgChip from "#lib/components/OrgChip.svelte";
-  import ConfluentLogo from "#lib/components/logos/ConfluentLogo.svelte";
-  import ExcavaiteLogo from "#lib/components/logos/ExcavaiteLogo.svelte";
   import Seo from "#lib/components/Seo.svelte";
-
-  const orgColor = {
-    ucla: { light: "#2774AE", dark: "#5fa3d9" },
-    excavaite: { light: "#d97706", dark: "#fbbf24" },
-    meta: { light: "#1877f2", dark: "#60a5fa" },
-    confluent: { light: "#173361", dark: "#7aa6d4" },
-    agrofocal: { light: "#4d7c0f", dark: "#a3e635" },
-    cdl: { light: "#111827", dark: "#e5e7eb" },
-  };
 </script>
 
 <Seo type="profile" />
-
-{#snippet excavaiteLogo()}<ExcavaiteLogo />{/snippet}
-{#snippet confluentLogo()}<ConfluentLogo />{/snippet}
 
 <div class="layout-md">
   <h1 class="sr-only">Michael Simon</h1>
@@ -29,27 +13,9 @@
     <img src="/headshot.jpg" alt="" width="600" height="600" />
     <p>
       I'm an (accidental) CS PhD student at
-      <span class="chip-phrase">
-        <OrgChip
-          name="UCLA"
-          href="https://www.cs.ucla.edu"
-          color={orgColor.ucla.light}
-          darkColor={orgColor.ucla.dark}
-          logoSrc="/logos/ucla.png"
-        />,
-      </span>
-      advised by
+      <a href="https://www.cs.ucla.edu" class="link">UCLA</a>, advised by
       <a href="https://emjun.github.io" class="link">Eunice Jun</a> at the
-      <span class="chip-phrase">
-        <OrgChip
-          name="C&DL"
-          href="https://ucla-cdl.org"
-          color={orgColor.cdl.light}
-          darkColor={orgColor.cdl.dark}
-          logoSrc="/logos/candle.svg"
-          ariaLabel="Computation & Discovery Lab"
-        />.
-      </span>
+      <a href="https://ucla-cdl.org" class="link">C&amp;DL</a>.
     </p>
     <p>
       I work on HCI and AI, building models and software that help people think, learn, and create.
@@ -58,55 +24,19 @@
     </p>
     <p>
       I recently CTO'd at
-      <span class="chip-phrase">
-        <OrgChip
-          name="Excavaite"
-          href="https://excavaite.com"
-          color={orgColor.excavaite.light}
-          darkColor={orgColor.excavaite.dark}
-          logo={excavaiteLogo}
-        />,
-      </span>
-      an agentic intellectual property mining and protection platform.
+      <a href="https://excavaite.com" class="link">Excavaite</a>, an agentic intellectual property
+      mining and protection platform.
     </p>
 
     <p>
       Previously, I worked at
-      <OrgChip
-        name="Meta"
-        href="https://about.meta.com"
-        color={orgColor.meta.light}
-        darkColor={orgColor.meta.dark}
-        icon={SiMeta}
-      />
+      <a href="https://about.meta.com" class="link">Meta</a>
       on CodeGen and at
-      <OrgChip
-        name="Confluent"
-        href="https://www.confluent.io"
-        color={orgColor.confluent.light}
-        darkColor={orgColor.confluent.dark}
-        logo={confluentLogo}
-      />
+      <a href="https://www.confluent.io" class="link">Confluent</a>
       on core Kafka metadata. Earlier, I trained CV models for grape and leaf-mineral analysis at
-      <span class="chip-phrase">
-        <OrgChip
-          name="Agrofocal"
-          href="https://www.agrofocal.com"
-          color={orgColor.agrofocal.light}
-          darkColor={orgColor.agrofocal.dark}
-          logoSrc="/logos/agrofocal.ico"
-        />,
-      </span>
-      and explored diffusion for autonomous-vehicle perception in the
-      <span class="chip-phrase">
-        <OrgChip
-          name="UCLA VAIL Lab"
-          href="https://bzhou.ucla.edu"
-          color={orgColor.ucla.light}
-          darkColor={orgColor.ucla.dark}
-          logoSrc="/logos/ucla.png"
-        />.
-      </span>
+      <a href="https://www.agrofocal.com" class="link">Agrofocal</a>, and explored diffusion for
+      autonomous-vehicle perception in the
+      <a href="https://bzhou.ucla.edu" class="link">UCLA VAIL Lab</a>.
     </p>
 
     <SocialLinks />
@@ -124,13 +54,9 @@
 
   .bio img {
     float: right;
-    width: clamp(7rem, 30%, 13rem);
+    width: clamp(6rem, 27%, 13rem);
     height: auto;
-    margin: 0.375rem 0 1rem 1.5rem;
-  }
-
-  .chip-phrase {
-    white-space: nowrap;
+    margin: 0.375rem 0 0.25rem 1.5rem;
   }
 
   .horizon {
