@@ -13,9 +13,10 @@ export default defineConfig({
   plugins: [
     wgslVitePlugin(),
     tailwindcss(),
+    mdsvex({ extensions: [".md"], smart_punctuation: true }),
     sveltekit({
       extensions: [".svelte", ".md"],
-      preprocess: [vitePreprocess(), mdsvex({ extensions: [".md"] })],
+      preprocess: vitePreprocess(),
       adapter: adapter({
         pages: "build",
         assets: "build",
