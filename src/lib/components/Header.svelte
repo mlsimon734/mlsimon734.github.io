@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { Moon, Sun } from "@lucide/svelte";
   import { page } from "$app/state";
 
   const nav = [
@@ -10,6 +11,12 @@
   // A section owns its subpages too, so /writing/<slug> counts as writing.
   const isCurrent = (href: string): boolean =>
     page.url.pathname === href || page.url.pathname.startsWith(`${href}/`);
+
+  function toggleTheme() {
+    const root = document.documentElement;
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    localStorage.setItem("theme", root.dataset.theme);
+  }
 </script>
 
 <header class="layout-md">
@@ -20,6 +27,16 @@
         <a href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined}>{item.label}</a
         >
       {/each}
+      <!-- CSS picks the icon, so the right one shows before the page is interactive. -->
+      <button
+        type="button"
+        onclick={toggleTheme}
+        aria-label="Switch between light and dark"
+        title="Switch between light and dark"
+      >
+        <Sun size={18} class="sun" aria-hidden="true" />
+        <Moon size={18} class="moon" aria-hidden="true" />
+      </button>
     </nav>
   </div>
 </header>
@@ -43,15 +60,41 @@
 
   .nav {
     display: flex;
-    gap: 1rem;
+    align-items: center;
+    gap: clamp(0.625rem, 3vw, 1rem);
   }
 
-  .nav a {
+  /* Padded for touch without changing the row's height or its right edge. */
+  .nav button {
+    margin: -0.5rem;
+    padding: 0.5rem;
+    cursor: pointer;
+  }
+
+  .nav :global(.sun),
+  :global(html[data-theme="dark"]) .nav :global(.moon) {
+    display: none;
+  }
+
+  :global(html[data-theme="dark"]) .nav :global(.sun) {
+    display: block;
+  }
+
+  .nav a,
+  .nav button {
     color: var(--color-theme-muted);
   }
 
   .nav a:hover,
+  .nav button:hover,
   .nav a[aria-current="page"] {
     color: var(--color-theme-heading);
+  }
+
+  /* Keeps the name, links and icon on one line on small phones. */
+  @media (max-width: 24rem) {
+    .nav {
+      font-size: 1rem;
+    }
   }
 </style>

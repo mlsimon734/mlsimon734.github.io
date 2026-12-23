@@ -41,7 +41,6 @@
     font-size: 0.9375rem;
     color: var(--color-theme-muted);
     text-decoration: none;
-    transition: color 0.2s;
   }
 
   .essay-back:hover {

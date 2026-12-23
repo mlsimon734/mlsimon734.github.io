@@ -432,7 +432,6 @@
     min-height: 2.75rem;
     padding: 0.6rem 0;
     text-align: left;
-    transition: color 0.2s;
   }
 
   .toggle:hover {
@@ -481,10 +480,6 @@
     min-height: 2.75rem;
     padding: 0.5rem 0.75rem;
     cursor: pointer;
-    transition:
-      color 0.2s,
-      border-color 0.2s,
-      background-color 0.2s;
   }
 
   .preset-row button:hover {
@@ -610,7 +605,6 @@
     cursor: pointer;
     min-height: 2.75rem;
     padding: 0.6rem 0.75rem;
-    transition: color 0.2s;
   }
 
   .reset:hover {

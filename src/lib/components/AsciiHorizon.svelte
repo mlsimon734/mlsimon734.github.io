@@ -127,6 +127,5 @@
     background: var(--color-horizon-bg);
     border: 1px solid var(--color-theme-border);
     overflow: hidden;
-    transition: background-color 0.25s;
   }
 </style>

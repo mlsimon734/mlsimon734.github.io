@@ -148,11 +148,7 @@ html {
 body {
   @apply py-6 leading-relaxed sm:py-8;
   font-size: 1.1875rem;
-  background: var(--color-theme-bg);
   color: var(--color-theme-text);
-  transition:
-    background-color 0.25s,
-    color 0.25s;
 }
 
 ::selection {
@@ -173,7 +169,6 @@ hr {
   text-decoration-thickness: 1px;
   text-decoration-color: color-mix(in srgb, var(--color-theme-accent) 55%, transparent);
   text-underline-offset: 3px;
-  transition: text-decoration-color 0.2s;
 }
 
 .link:hover,
