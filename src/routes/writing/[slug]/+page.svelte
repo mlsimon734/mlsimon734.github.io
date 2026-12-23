@@ -1,7 +1,5 @@
 <script lang="ts">
-  import { ArrowLeft } from "@lucide/svelte";
   import Seo from "#lib/components/Seo.svelte";
-  import { inview } from "#lib/actions/inview.js";
 
   let { data } = $props();
 
@@ -24,11 +22,8 @@
 />
 
 <article class="layout-md">
-  <header class="reveal mb-10" use:inview>
-    <a href="/writing" class="essay-back">
-      <ArrowLeft size={14} aria-hidden="true" />
-      Writing
-    </a>
+  <header class="mb-10">
+    <a href="/writing" class="essay-back">Writing</a>
     <h1 class="essay-title">{data.meta.title}</h1>
     <p class="essay-meta">
       <time datetime={data.meta.date}>{formatted}</time>
@@ -36,20 +31,16 @@
     </p>
   </header>
 
-  <div class="prose reveal" use:inview>
+  <div class="prose">
     <data.content />
   </div>
 </article>
 
 <style>
   .essay-back {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.375rem;
     font-size: 0.9375rem;
     color: var(--color-theme-muted);
     text-decoration: none;
-    transition: color 0.2s;
   }
 
   .essay-back:hover {
@@ -57,7 +48,6 @@
   }
 
   .essay-title {
-    font-family: var(--font-serif);
     font-size: clamp(1.875rem, 5vw, 2.5rem);
     line-height: 1.15;
     font-weight: 500;

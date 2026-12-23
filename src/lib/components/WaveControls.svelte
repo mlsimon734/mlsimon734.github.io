@@ -250,16 +250,9 @@
       </div>
       <details class="advanced-controls">
         <summary>Advanced model controls</summary>
-        <div class="equation">
-          <p class="eq-line">
-            <em>&Psi;</em> = <em>S</em><sub>swell</sub> + <em>W</em><sub>chop</sub> +
-            <em>A</em><sub>cloud</sub> + <em>L</em><sub>sun</sub>
-          </p>
-          <p class="eq-detail">
-            One advected system: wind couples the wave spectrum, foam, cloud field, rain, and
-            glitter path.
-          </p>
-        </div>
+        <p class="note intro">
+          Wind drives the chop, foam, cloud drift, rain slant and sun glitter.
+        </p>
 
         <div class="parameter-groups">
           <section>
@@ -385,9 +378,9 @@
                 <input type="range" min="1" max="8" step="0.5" bind:value={skyParams.sunRadius} />
               </label>
             </div>
-            <p class="eq-detail">
-              Directional swell + wind chop + capillary ripple. Reflection follows facet slope; foam
-              appears where crests exceed the wind-adjusted breaking threshold.
+            <p class="note">
+              Swell, wind chop and fine ripple add up to the surface. Reflections follow the slope
+              of each wave, and foam appears on steep crests in strong wind.
             </p>
           </section>
         </div>
@@ -439,7 +432,6 @@
     min-height: 2.75rem;
     padding: 0.6rem 0;
     text-align: left;
-    transition: color 0.2s;
   }
 
   .toggle:hover {
@@ -488,10 +480,6 @@
     min-height: 2.75rem;
     padding: 0.5rem 0.75rem;
     cursor: pointer;
-    transition:
-      color 0.2s,
-      border-color 0.2s,
-      background-color 0.2s;
   }
 
   .preset-row button:hover {
@@ -528,29 +516,13 @@
     margin-bottom: 0.5rem;
   }
 
-  .equation {
+  .intro {
     margin-bottom: 1rem;
-    border-bottom: 1px solid var(--color-theme-border);
-    padding-bottom: 0.75rem;
   }
 
-  .equation em {
-    font-family: var(--font-serif);
-    font-style: italic;
-    letter-spacing: 0.02em;
-  }
-
-  .eq-line {
-    color: var(--color-theme-heading);
-    font-size: 0.9375rem;
-    margin-bottom: 0.35rem;
-    line-height: 1.6;
-  }
-
-  .eq-detail {
+  .note {
     color: var(--color-theme-muted);
     font-size: 0.8125rem;
-    margin-bottom: 0.15rem;
     line-height: 1.5;
   }
 
@@ -587,6 +559,8 @@
 
   input[type="range"] {
     flex: 1;
+    /* Range inputs refuse to shrink below their built-in width without this. */
+    min-width: 0;
     height: 2.75rem;
     appearance: none;
     background: linear-gradient(
@@ -631,7 +605,6 @@
     cursor: pointer;
     min-height: 2.75rem;
     padding: 0.6rem 0.75rem;
-    transition: color 0.2s;
   }
 
   .reset:hover {

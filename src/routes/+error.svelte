@@ -10,19 +10,18 @@
   description="The page you were looking for was not found on Michael Simon's website."
 />
 
-<div class="layout-md text-lg">
+<div class="layout-md">
   <div class="error-horizon" aria-hidden="true">
     <AsciiHorizon />
   </div>
 
   <section class="error-block">
     <p class="error-code">{page.status}</p>
-    <p class="error-line font-serif text-3xl">This shore is uncharted.</p>
-    <p class="error-detail text-warm-500 mt-3">
-      {page.error?.message ?? "the page you were looking for slipped past the horizon."}
+    <p class="error-line text-3xl">
+      {page.status === 404 ? "Page not found." : "Something went wrong."}
     </p>
     <p class="mt-8">
-      <a href="/" class="link">Return home</a>
+      <a href="/" class="link">Home</a>
     </p>
   </section>
 </div>
@@ -47,9 +46,5 @@
 
   .error-line {
     color: var(--color-theme-heading);
-  }
-
-  .error-detail {
-    font-size: 1rem;
   }
 </style>

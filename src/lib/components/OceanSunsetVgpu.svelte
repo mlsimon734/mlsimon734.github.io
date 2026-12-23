@@ -88,7 +88,7 @@
     );
     const fail = (error: unknown) => {
       if (disposed) return;
-      console.error("Ocean WebGPU study unavailable:", error);
+      console.error("Ocean WebGPU unavailable:", error);
       failed = true;
       current?.dispose();
     };
@@ -213,12 +213,9 @@
   >
     <canvas bind:this={canvas} aria-hidden="true"></canvas>
     {#if failed}
-      <div class="status" role="status">
-        <p>This study needs WebGPU, which is unavailable here.</p>
-        <a href="/projects/last-light/webgl" class="link">View the WebGL version</a>
-      </div>
+      <p class="status" role="status">This needs WebGPU, which this browser doesn't support.</p>
     {:else if !renderer}
-      <p class="status" role="status">Gathering the last light…</p>
+      <p class="status" role="status">Loading…</p>
     {/if}
   </div>
   {#if renderer && !failed}

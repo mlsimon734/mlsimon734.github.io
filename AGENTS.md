@@ -43,8 +43,7 @@ updates.
 
 ## Fonts
 
-- Serif: Newsreader (`--font-serif`)
-- Sans: Source Sans 3 (`--font-sans`)
+- Serif: Newsreader (`--font-serif`), the face for everything but code. There is no sans.
 - Mono: JetBrains Mono (`--font-mono`)
 
 ## Color Palette
@@ -52,15 +51,22 @@ updates.
 Warm sunset theme using CSS custom properties:
 
 - `--color-warm-*` (50–800) — warm neutrals
-- `--color-sunset-amber-*` (50–500) — primary accent
-- `--color-sunset-orange-*` (400–500) — secondary accent
+- `--color-sunset-amber-*` (100, 400) — selection and focus rings
+- `--color-theme-*` — what components should use; `--color-theme-accent` underlines links
 
 ## Patterns
 
-- `transition:fade` / `in:fly` for entrance animations
-- `inview` action (`src/lib/actions/inview.ts`) for scroll-triggered reveals
+- The header links three pages: `/research`, `/writing` and `/misc`. The home page is the bio and
+  the ASCII horizon. The art pieces live under `/misc/*`.
+- `/research` and `/misc` are markdown (`+page.md`): a `###` label and a bullet list per section,
+  styled by `.prose`. Add a section by adding a label and a list.
+- Weekend projects go in `/misc` under a `### projects` label, one line each. Maintained projects do
+  not: they get a `/projects` tab once there are two or three, and a sentence in the bio until then.
+- Icons belong in the contact row. In the bio, only UCLA and the lab get a logo; companies do not.
+- Keep copy literal, including loading and error text. No taglines, margin notes, entrance or scroll
+  animation, or arrow glyphs on links.
 - `aria-hidden="true"` on decorative elements
-- Respect `prefers-reduced-motion`
+- Respect `prefers-reduced-motion` (the horizon and particle pieces do)
 
 ## Blog Posts
 
@@ -80,11 +86,11 @@ draft: true # optional
 ```
 
 - The filename is the slug: `src/posts/lobsters-first.md` → `/writing/lobsters-first`.
-- `draft: true` keeps a post out of the index, the sitemap, and the prerendered build, and marks it
-  `noindex`. Drafts still render in `bun run dev` so you can read them in place.
-- `/writing` and `/writing/[slug]` are prerendered; `entries()` in
-  `src/routes/writing/[slug]/+page.ts` enumerates published posts so nothing depends on the crawler
-  finding a link.
+- `draft: true` keeps a post out of the homepage list, the sitemap, and the prerendered build, and
+  marks it `noindex`. Drafts still render in `bun run dev` so you can read them in place.
+- The homepage lists posts through `src/routes/+page.ts`. `/writing/[slug]` is prerendered;
+  `entries()` in `src/routes/writing/[slug]/+page.ts` enumerates published posts so nothing depends
+  on the crawler finding a link.
 - `src/routes/sitemap.xml/+server.ts` picks up posts automatically.
 
 Body styles live in the global `.prose` block in `src/app.css` — they must stay unscoped, since the

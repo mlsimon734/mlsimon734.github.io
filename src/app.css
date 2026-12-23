@@ -2,30 +2,8 @@
 
 @theme {
   /* Warm sunset amber scale */
-  --color-sunset-amber-50: #fffbeb;
   --color-sunset-amber-100: #fef3c7;
-  --color-sunset-amber-200: #fde68a;
-  --color-sunset-amber-300: #fcd34d;
   --color-sunset-amber-400: #fbbf24;
-  --color-sunset-amber-500: #f59e0b;
-
-  /* Secondary warm orange */
-  --color-sunset-orange-400: #fb923c;
-  --color-sunset-orange-500: #f97316;
-
-  /* Cool contrast navy */
-  --color-sunset-navy-700: #1e3a5f;
-  --color-sunset-navy-800: #172e4a;
-  --color-sunset-navy-900: #0f1f35;
-
-  /* Reflection transition intermediates */
-  --color-sunset-reflect-warm: #e0a870;
-  --color-sunset-reflect-cool: #8fb8cc;
-
-  /* Lighter blues/slate for visible text on dark bg */
-  --color-sunset-blue-300: #7dd3fc;
-  --color-sunset-blue-400: #60a5fa;
-  --color-sunset-slate-400: #94a3b8;
 
   /* Warm neutrals replacing pure gray */
   --color-warm-50: #fafaf8;
@@ -39,8 +17,8 @@
   --color-warm-800: #2d2c27;
 
   /* Fonts */
-  --font-sans: "Source Sans 3", system-ui, sans-serif;
   --font-serif: "Newsreader", Georgia, serif;
+  --default-font-family: var(--font-serif);
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
   /* Animations */
@@ -71,22 +49,6 @@
   /* Link underlines and hover marks: the ocean's own sun-glitter ink. */
   --color-theme-accent: #c77506;
   --color-theme-console-accent: #875800;
-
-  /* Horizon glyph colors for the particles sketch, which reads them from the
-     document root. The ASCII scene sets its own full palette under .horizon-scene. */
-  --color-horizon-star: #ffe7a3;
-  --color-horizon-sky: #59708d;
-  --color-horizon-cloud-light: #8fa0ae;
-  --color-horizon-cloud-shadow: #415469;
-  --color-horizon-rain: #6f8ba3;
-  --color-horizon-spray: #d6e5e8;
-  --color-horizon-sun-core: #ffd166;
-  --color-horizon-sun: #ff9f3f;
-  --color-horizon-water: #1f5f7a;
-  --color-horizon-water-reflect: #ffd166;
-  --color-horizon-water-reflect-warm: #f08a4b;
-  --color-horizon-water-reflect-cool: #376d8d;
-  --color-horizon-foam: #c4d8dc;
 }
 
 /* ASCII horizon scene. Glyph tokens color the characters (opacity carries their
@@ -184,12 +146,9 @@ html {
 }
 
 body {
-  @apply py-12 leading-relaxed sm:py-24 md:py-32;
-  background: var(--color-theme-bg);
+  @apply py-6 leading-relaxed sm:py-8;
+  font-size: 1.1875rem;
   color: var(--color-theme-text);
-  transition:
-    background-color 0.25s,
-    color 0.25s;
 }
 
 ::selection {
@@ -210,7 +169,6 @@ hr {
   text-decoration-thickness: 1px;
   text-decoration-color: color-mix(in srgb, var(--color-theme-accent) 55%, transparent);
   text-underline-offset: 3px;
-  transition: text-decoration-color 0.2s;
 }
 
 .link:hover,
@@ -224,7 +182,6 @@ hr {
 
 .heading2 {
   margin-bottom: 1.25rem;
-  font-family: var(--font-serif);
   font-size: 1.625rem;
   font-weight: 400;
   line-height: 1.2;
@@ -232,147 +189,21 @@ hr {
   color: var(--color-theme-heading);
 }
 
-/* Shared list-row used by home selected-work, /writing, /projects */
-.work-link {
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 1rem;
-  padding: 0.75rem 0;
-  text-decoration: none;
-  color: inherit;
+/* The art pieces run wider than the text. */
+.bleed {
+  width: min(100%, 88rem);
+  margin: 0 auto;
+  padding: 0 clamp(0rem, 3vw, 2rem);
 }
 
-.work-link .work-name {
-  font-weight: 500;
-  color: var(--color-theme-heading);
-}
-
-.work-link .work-title {
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  text-underline-offset: 3px;
-  transition: text-decoration-color 0.2s;
-}
-
-.work-link:hover .work-title,
-.work-link:focus-visible .work-title {
-  text-decoration-color: var(--color-theme-accent);
-}
-
-/* Dates and other row metadata: quiet, tabular, in the body face. */
-.meta {
-  font-size: 0.9375rem;
-  font-weight: 400;
-  color: var(--color-theme-subtle);
-  font-variant-numeric: tabular-nums;
-}
-
-.work-link .work-desc {
-  color: var(--color-theme-text);
-}
-
-.work-arrow {
-  display: inline;
-  margin-top: -2px;
-  margin-left: 2px;
-  opacity: 0.5;
-  transition:
-    transform 0.2s,
-    color 0.2s,
-    opacity 0.2s;
-}
-
-.work-link:hover .work-arrow {
-  transform: translate(1px, -1px);
-  opacity: 1;
-}
-
-@media (max-width: 640px) {
-  .work-link {
-    grid-template-columns: 1fr;
-    gap: 0.25rem;
+@media (max-width: 639px) {
+  .bleed figcaption {
+    padding-inline: 1rem;
   }
-}
-
-/* Two-column CV row used on /experience */
-.cv-row {
-  display: grid;
-  grid-template-columns: 7rem 1fr;
-  gap: 1.25rem;
-  padding: 0.625rem 0;
-  align-items: baseline;
-}
-
-.cv-period {
-  color: var(--color-theme-subtle);
-  font-size: 0.9375rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.cv-content .cv-role {
-  color: var(--color-theme-heading);
-  font-weight: 500;
-}
-
-.cv-content .cv-org {
-  color: var(--color-theme-muted);
-}
-
-.cv-content ul {
-  list-style: none;
-  padding: 0;
-  margin: 0.375rem 0 0;
-}
-
-.cv-content ul li {
-  color: var(--color-theme-text);
-  padding-left: 1rem;
-  position: relative;
-  margin-top: 0.125rem;
-  font-size: 1rem;
-}
-
-.cv-content ul li::before {
-  content: "·";
-  position: absolute;
-  left: 0.25rem;
-  color: var(--color-theme-subtle);
-}
-
-@media (max-width: 640px) {
-  .cv-row {
-    grid-template-columns: 1fr;
-    gap: 0.25rem;
-  }
-}
-
-.text-black {
-  color: var(--color-theme-heading) !important;
-}
-
-.text-neutral-700,
-.text-warm-600 {
-  color: var(--color-theme-text) !important;
-}
-
-.text-warm-500 {
-  color: var(--color-theme-muted) !important;
-}
-
-.text-warm-400,
-.text-warm-200,
-.text-warm-50 {
-  color: var(--color-theme-subtle) !important;
-}
-
-.border-warm-100 {
-  border-color: var(--color-theme-border) !important;
 }
 
 /* Essay body — mdsvex output, so these must stay global (unscoped). */
 .prose {
-  font-family: var(--font-serif);
-  font-size: 1.1875rem;
   line-height: 1.7;
   color: var(--color-theme-text);
 }
@@ -397,7 +228,6 @@ hr {
 }
 
 .prose h3 {
-  font-family: var(--font-sans);
   font-size: 1.125rem;
   font-weight: 600;
   color: var(--color-theme-muted);
@@ -417,12 +247,11 @@ hr {
 
 .prose ul,
 .prose ol {
-  padding-left: 1.5rem;
+  padding-left: 1.25rem;
 }
 
 .prose ul {
-  list-style: none;
-  padding-left: 1.125rem;
+  list-style: disc;
 }
 
 .prose ol {
@@ -433,15 +262,7 @@ hr {
   margin-top: 0.4em;
 }
 
-.prose ul > li {
-  position: relative;
-  padding-left: 0.875rem;
-}
-
-.prose ul > li::before {
-  content: "·";
-  position: absolute;
-  left: 0;
+.prose li::marker {
   color: var(--color-theme-subtle);
 }
 
@@ -479,19 +300,4 @@ hr {
 .prose hr {
   margin-top: 2.5em;
   margin-bottom: 2.5em;
-}
-
-/* Scroll reveal animations */
-@media (prefers-reduced-motion: no-preference) {
-  .reveal {
-    opacity: 0;
-    transform: translateY(6px);
-    transition:
-      opacity 0.4s var(--ease-contemplative),
-      transform 0.4s var(--ease-contemplative);
-  }
-  .reveal.in-view {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
