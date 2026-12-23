@@ -12,10 +12,17 @@
   const isCurrent = (href: string): boolean =>
     page.url.pathname === href || page.url.pathname.startsWith(`${href}/`);
 
-  function toggleTheme() {
+  function applyOtherTheme() {
     const root = document.documentElement;
     root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
     localStorage.setItem("theme", root.dataset.theme);
+  }
+
+  // A view transition fades the whole page as one image, so no part changes ahead of another.
+  function toggleTheme() {
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reducedMotion || !("startViewTransition" in document)) applyOtherTheme();
+    else document.startViewTransition(applyOtherTheme);
   }
 </script>
 
