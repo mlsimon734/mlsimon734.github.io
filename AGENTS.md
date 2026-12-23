@@ -86,9 +86,9 @@ draft: true # optional
 ```
 
 - The filename is the slug: `src/posts/lobsters-first.md` → `/writing/lobsters-first`.
-- `draft: true` keeps a post out of the homepage list, the sitemap, and the prerendered build, and
+- `draft: true` keeps a post out of the `/writing` list, the sitemap, and the prerendered build, and
   marks it `noindex`. Drafts still render in `bun run dev` so you can read them in place.
-- The homepage lists posts through `src/routes/+page.ts`. `/writing/[slug]` is prerendered;
+- `/writing` lists posts through `src/routes/writing/+page.ts`. `/writing/[slug]` is prerendered;
   `entries()` in `src/routes/writing/[slug]/+page.ts` enumerates published posts so nothing depends
   on the crawler finding a link.
 - `src/routes/sitemap.xml/+server.ts` picks up posts automatically.
