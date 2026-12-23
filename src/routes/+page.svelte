@@ -47,6 +47,11 @@
       <a href="https://bzhou.ucla.edu" class="link">UCLA VAIL Lab</a>.
     </p>
 
+    <p>
+      Outside the office, I'm an avid climber and traveler, and a returning reader and pianist. Most
+      of all, I enjoy talking and philosophizing with interesting people.
+    </p>
+
     <SocialLinks />
   </section>
 
