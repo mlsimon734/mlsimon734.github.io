@@ -60,8 +60,11 @@ Warm sunset theme using CSS custom properties:
   the ASCII horizon. The art pieces live under `/misc/*`.
 - `/research` and `/misc` are markdown (`+page.md`): a `###` label and a bullet list per section,
   styled by `.prose`. Add a section by adding a label and a list.
+- Weekend projects go in `/misc` under a `### projects` label, one line each. Maintained projects do
+  not: they get a `/projects` tab once there are two or three, and a sentence in the bio until then.
+- Icons belong in the contact row. In the bio, only UCLA and the lab get a logo; companies do not.
 - Keep copy literal, including loading and error text. No taglines, margin notes, entrance or scroll
-  animation, icon rows, or arrow glyphs on links.
+  animation, or arrow glyphs on links.
 - `aria-hidden="true"` on decorative elements
 - Respect `prefers-reduced-motion` (the horizon and particle pieces do)
 

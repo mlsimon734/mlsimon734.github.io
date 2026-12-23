@@ -13,9 +13,16 @@
     <img src="/headshot.jpg" alt="" width="600" height="600" />
     <p>
       I'm an (accidental) CS PhD student at
-      <a href="https://www.cs.ucla.edu" class="link">UCLA</a>, advised by
+      <span class="org"
+        ><img src="/logos/ucla.png" alt="" />
+        <a href="https://www.cs.ucla.edu" class="link">UCLA</a>,</span
+      >
+      advised by
       <a href="https://emjun.github.io" class="link">Eunice Jun</a> at the
-      <a href="https://ucla-cdl.org" class="link">C&amp;DL</a>.
+      <span class="org"
+        ><img src="/logos/candle.svg" alt="" />
+        <a href="https://ucla-cdl.org" class="link">C&amp;DL</a>.</span
+      >
     </p>
     <p>
       I work on HCI and AI, building models and software that help people think, learn, and create.
@@ -52,7 +59,19 @@
     margin-top: 1.25rem;
   }
 
-  .bio img {
+  .org {
+    white-space: nowrap;
+  }
+
+  .org img {
+    display: inline;
+    width: 0.875em;
+    height: 0.875em;
+    border-radius: 2px;
+    vertical-align: -0.075em;
+  }
+
+  .bio > img {
     float: right;
     width: clamp(6rem, 27%, 13rem);
     height: auto;
