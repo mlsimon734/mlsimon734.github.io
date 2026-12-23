@@ -25,10 +25,10 @@
       >
     </p>
     <p>
-      I work on both HCI and AI, trying to understand how to empower the uniquely human capabilities
-      across reasoning and creativity. Currently, I'm pondering what the future of mathematics and
-      AI will look like, reimagining the consumption and verification of scientific research, and
-      tinkering with side projects involving computer-use agents, browsers, and games.
+      I work on both HCI and AI, trying to empower the uniquely human capabilities across reasoning
+      and creativity. Currently, I'm pondering what the future of mathematics and AI will look like,
+      reimagining the consumption and verification of scientific research, and tinkering with side
+      projects involving computer-use agents, browsers, and games.
     </p>
     <p>
       I recently CTO'd at
